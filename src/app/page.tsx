@@ -1,103 +1,136 @@
-import Image from "next/image";
+import Image from 'next/image'
+import Link from 'next/link'
 
-export default function Home() {
+const skills = [
+  {
+    title: 'Generative AI Developer',
+    description: 'Creating AI-integrated, user-friendly websites.',
+    icon: '/ai.png',
+  },
+  {
+    title: 'Next Js Developer',
+    description: 'Building dynamic responsive web apps with React.',
+    icon: '/Nextjs.jpg',
+  },
+  {
+    title: 'Backend Developer',
+    description: 'Server-side apps using FastAPI, Postgres, Python.',
+    icon: '/Backend.jpg',
+  },
+  {
+    title: 'React Js Developer',
+    description: 'Crafting UI with React and Tailwind for smooth UX.',
+    icon: '/React.jpg',
+  },
+]
+
+export default function HomePage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="bg-gradient-to-br from-purple-900 via-indigo-900 to-black text-white">
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* ✅ HERO SECTION */}
+      <section className="min-h-screen flex flex-col md:flex-row items-center justify-between px-6 py-20 max-w-7xl mx-auto">
+        <div className="max-w-xl space-y-6 text-center md:text-left">
+          <h1 className="text-4xl md:text-5xl font-bold leading-tight">
+            Hi, I'm <span className="text-purple-400">Shahzaib Hassan</span>
+          </h1>
+          <h2 className="text-2xl md:text-3xl text-gray-300">
+            Full Stack Web Developer
+          </h2>
+          <p className="text-gray-400">
+            I build beautiful and scalable web applications using Next.js, TypeScript, and Tailwind CSS.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+            <Link
+              href="/resume.pdf"
+              className="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded shadow transition"
+              download
+            >
+              Download Resume
+            </Link>
+            <Link
+              href="/contact"
+              className="border border-purple-400 text-purple-400 hover:bg-purple-800 px-6 py-3 rounded transition"
+            >
+              Contact Me
+            </Link>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+
+        <div className="mt-10 md:mt-0">
           <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+            src="/profilepic.jpg"
+            alt="Profile"
+            width={350}
+            height={350}
+            className="rounded-full border-4 border-purple-500 shadow-lg"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+        </div>
+      </section>
+
+      {/* ✅ OVERVIEW SECTION */}
+      <section className="px-6 py-16 max-w-6xl mx-auto">
+        <div className="text-center mb-12">
+          <p className="text-purple-300 uppercase tracking-widest">Introduction</p>
+          <h2 className="text-4xl font-bold">Overview.</h2>
+          <p className="text-gray-300 mt-4 max-w-3xl mx-auto">
+            I’m a skilled Generative AI developer with experience in OpenAI, GPTs, Chatbots, AI Agents,
+            LLMs, TypeScript, Python, React, FastAPI, and Next.js. I create efficient and scalable web solutions.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {skills.map((skill, index) => (
+            <div
+              key={index}
+              className="bg-[#1a1a2e] border border-purple-500 rounded-xl p-6 text-center hover:shadow-2xl transition"
+            >
+              <div className="flex justify-center mb-4">
+                <Image
+                  src={skill.icon}
+                  alt={skill.title}
+                  width={200}
+                  height={200}
+                  className="rounded"
+                />
+              </div>
+              <h3 className="text-lg font-bold">{skill.title}</h3>
+              <p className="text-sm text-gray-400 mt-2">{skill.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ✅ CONTACT INFO SECTION (Just before footer) */}
+      <section className="px-6 py-16 max-w-6xl mx-auto bg-[#111122] rounded-xl mt-12">
+        <div className="text-center mb-8">
+          <p className="text-purple-300 uppercase tracking-widest">Get In Touch</p>
+          <h2 className="text-4xl font-bold">Contact Info.</h2>
+          <p className="text-gray-300 mt-4 max-w-3xl mx-auto">
+            Feel free to reach out for collaborations or just a friendly hello!
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+          <div className="bg-[#1a1a2e] p-6 rounded-lg border border-purple-600 hover:shadow-lg transition">
+            <h3 className="text-xl font-semibold mb-2">Email</h3>
+            <p className="text-gray-400">shahzaib0320hassan@gmail.com</p>
+          </div>
+          <div className="bg-[#1a1a2e] p-6 rounded-lg border border-purple-600 hover:shadow-lg transition">
+            <h3 className="text-xl font-semibold mb-2">Phone</h3>
+            <p className="text-gray-400">+92 320 7558974</p>
+          </div>
+          <div className="bg-[#1a1a2e] p-6 rounded-lg border border-purple-600 hover:shadow-lg transition">
+            <h3 className="text-xl font-semibold mb-2">Location</h3>
+            <p className="text-gray-400">Chiniot, Pakistan</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ✅ FOOTER SECTION (add your real footer here if needed) */}
+      <footer className="text-center py-6 text-gray-500 mt-10">
+        &copy; {new Date().getFullYear()} Shahzaib Hassan. All rights reserved.
       </footer>
-    </div>
-  );
+    </main>
+  )
 }
